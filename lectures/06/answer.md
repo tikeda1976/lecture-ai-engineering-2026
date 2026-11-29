@@ -4,11 +4,16 @@
 
 <!-- [tool call] の行は、表示された行をそのまま貼り付けてください。終わらなかった STEP は、空欄のままでかまいません。 -->
 
-- STEP 1 のツールの名前：
-- STEP 2 の [tool call]：
-- STEP 3 の [tool call]：
-- STEP 4 の [tool call]：
+- STEP 1 のツールの名前：`glossary_search_glossary`
+- STEP 2 の [tool call]：`[tool call]   glossary_search_glossary({'query': '3レベル'})`
+- STEP 3 の [tool call]：`[tool call]   fetch_fetch({'url': 'https://modelcontextprotocol.io/'})`
+- STEP 4 の [tool call]：`[tool call]   aws_aws___search_documentation({'topics': ['general'], 'search_phrase': 'Amazon S3 versioning overview'})`
 - 気づき・疑問：
+
+  - モデルに見えるツールは、用語集だけのときは1個、fetch をローカルで起動すると2個だった。AWS Knowledge に URL で接続すると、AWS のツールが5個加わって合計7個になった。
+  - STEP 2〜4 のモデル応答はいずれも2回で、入力トークン数は順に 709、2,224、6,353 だった。モデルに渡すツール定義が増えたほか、質問とツールの戻り値（用語の定義、Web ページの本文、AWS の検索結果）も異なるため、このログだけではツール定義を追加した分の増加量は切り分けられない。
+  - `fetch_fetch` の説明文には、このツールでインターネットにアクセスできるようになったとモデルに伝える一節があった。サーバーの作者が書いた指示も説明文を通じてモデルに届くことから、追加前に提供元を確認する理由が分かった。
+  - STEP 4 では、日本語の質問からモデルが英語の検索語を組み立てて AWS の検索ツールに渡した。S3 について答えたあとに「講座の用語集および回には該当しません」と付け加えており、関係する回を回答の最後に示すよう求めるエージェントの指示が、講座外の質問にも表れていた。
 
 ## 宿題
 
